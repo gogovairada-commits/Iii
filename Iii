@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Система денежного станка</title>
+<style>
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f8f8f8;
+    color: #222;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+header {
+    background: linear-gradient(135deg,#e63946,#f1faee);
+    color: #fff;
+    text-align: center;
+    padding: 60px 20px;
+    position: relative;
+    overflow: hidden;
+}
+header h1 {
+    font-size: 2.5em;
+    margin: 0;
+    animation: fadeIn 1s ease forwards;
+}
+header p {
+    font-size: 1.2em;
+    margin-top: 15px;
+    animation: fadeIn 2s ease forwards;
+}
+section {
+    max-width: 900px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    opacity: 0;
+    transform: translateY(20px);
+    animation: slideUp 1s forwards;
+}
+section:nth-of-type(1){animation-delay:0.2s;}
+section:nth-of-type(2){animation-delay:0.4s;}
+section:nth-of-type(3){animation-delay:0.6s;}
+section:nth-of-type(4){animation-delay:0.8s;}
+section:nth-of-type(5){animation-delay:1s;}
+h2 { color: #e63946; margin-top: 0; }
+h3 { color: #1d3557; margin-top: 20px; }
+ul { margin-left: 20px; }
+.bonus { background: #f1faee; padding: 15px; border-left: 5px solid #e63946; margin: 15px 0; font-weight: bold; }
+.highlight { color: #e63946; font-weight: bold; }
+.button-section { text-align: center; margin: 50px 0; }
+.button-section a {
+    background-color: #e63946;
+    color: #fff;
+    padding: 20px 40px;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 1.4em;
+    transition: background 0.3s;
+}
+.button-section a:hover { background-color: #d62828; }
+.card { background: #f8f8f8; padding: 15px 20px; border-radius: 10px; margin: 15px 0; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+.card h3 { margin-top: 0; }
+.results { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap: 20px; margin-top: 20px; }
+.results div { background: #f1faee; padding: 20px; border-radius: 10px; text-align: center; font-weight: bold; font-size: 1.2em; position: relative; overflow: hidden; }
+
+/* Анимация */
+@keyframes fadeIn {from {opacity:0;} to {opacity:1;}}
+@keyframes slideUp {from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);}}
+/* Деньги летят */
+.money { position: absolute; font-size: 1.2em; color: gold; animation: fall linear infinite; opacity: 0.8; }
+@keyframes fall {0% {transform: translateY(-50px) rotate(0deg);} 100% {transform: translateY(100vh) rotate(360deg);}}
+/* Поп-ап уведомления */
+.popup {
+    position: fixed; right: 20px; bottom: 20px;
+    background: #e63946; color: #fff; padding: 15px 20px;
+    border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    font-weight: bold; opacity: 0; transform: translateX(100%);
+    transition: all 0.5s ease; z-index: 1000;
+}
+/* Лента оплат */
+.sales-feed {
+    position: fixed;
+    bottom: 0;
+    right: 20px;
+    width: 300px;
+    max-height: 300px;
+    overflow: hidden;
+    z-index: 999;
+}
+.sales-feed div {
+    background: #e63946;
+    color: #fff;
+    padding: 10px 15px;
+    margin-top: 5px;
+    border-radius: 8px;
+    font-weight: bold;
+    transform: translateY(100%);
+    animation: slideUpFeed 6s forwards;
+}
+@keyframes slideUpFeed {0% {transform: translateY(100%); opacity:0;} 10%{opacity:1;} 100% {transform: translateY(-100%); opacity:0;}}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Система денежного станка</h1>
+    <p>Январь 2026 начался. Пока другие отдыхают и тратят деньги, мы отдыхаем и зарабатываем деньги.</p>
+</header>
+
+<section>
+    <h2>Почему это работает</h2>
+    <p>«Система денежного станка» — это единственная актуальная система в 2026 году, способная приносить <span class="highlight" id="income">0₽</span> в месяц любому на полном пассиве, даже если ты новичок.</p>
+    <ul>
+        <li>❌Без опыта</li>
+        <li>❌Без блога</li>
+        <li>❌Без сложных настроек</li>
+        <li>❌Без изнуряющих прогревов</li>
+        <li>❌Без вложений</li>
+        <li>❌Без команды</li>
+    </ul>
+    <p>Ты просто:</p>
+    <ul>
+        <li>✅Учишься</li>
+        <li>✅Создаешь</li>
+        <li>✅Активируешь</li>
+        <li>✅Зарабатываешь</li>
+    </ul>
+</section>
+
+<section>
+    <h2>Уроки и результат</h2>
+    <div class="card">
+        <h3>1: Как создать онлайн-продукт</h3>
+        <ul>
+            <li>Главная ошибка — как сделать продукт, который нужен рынку прямо сейчас.</li>
+            <li>Как выбирать темы и форматы онлайн-продуктов.</li>
+            <li>Готовая структура онлайн-продукта.</li>
+            <li>Как превратить знания в продукт.</li>
+        </ul>
+        <div class="bonus">🎁 Бонус: Шаблон онлайн-продукта</div>
+    </div>
+</section>
+
+<section>
+    <h2>Результаты учеников</h2>
+    <div class="results">
+        <div>💵 Платежи каждый день</div>
+        <div>🚀 Быстрые первые продажи</div>
+        <div>📱 Работа с телефона</div>
+        <div>🎯 Стабильная система продаж</div>
+    </div>
+</section>
+
+<section class="button-section">
+    <a href="mailto:example@mail.com">Связаться</a>
+</section>
+
+<div id="popup" class="popup"></div>
+<div class="sales-feed" id="salesFeed"></div>
+
+<script>
+let incomeElem = document.getElementById('income');
+let target = 1000000;
+let current = 0;
+function incrementIncome() {
+    let step = Math.ceil(target/100);
+    current += step;
+    if(current > target) current = target;
+    incomeElem.textContent = current.toLocaleString('ru-RU') + '₽';
+    if(current < target) requestAnimationFrame(incrementIncome);
+}
+incrementIncome();
+
+// Пролетающие деньги
+function createMoney() {
+    const money = document.createElement('div');
+    money.classList.add('money');
+    money.textContent = '💵';
+    money.style.left = Math.random()*100 + 'vw';
+    money.style.animationDuration = (Math.random()*3 + 3) + 's';
+    money.style.fontSize = (Math.random()*20 + 15) + 'px';
+    document.body.appendChild(money);
+    setTimeout(()=>{document.body.removeChild(money)}, 5000);
+}
+setInterval(createMoney, 300);
+
+// Поп-ап уведомления
+const names = ['Иван','Мария','Алексей','Ольга','Никита','Елена','Дмитрий'];
+const popup = document.getElementById('popup');
+function showPopup() {
+    const name = names[Math.floor(Math.random()*names.length)];
+    const amount = 2990;
+    popup.textContent = `${name} оплатил ${amount}₽`;
+    popup.classList.add('show');
+    setTimeout(()=>{popup.classList.remove('show')}, 4000);
+}
+setInterval(showPopup, 5000);
+
+// Лента оплат
+const salesFeed = document.getElementById('salesFeed');
+function addSale() {
+    const name = names[Math.floor(Math.random()*names.length)];
+    const sale = document.createElement('div');
+    sale.textContent = `${name} оплатил 2990₽`;
+    salesFeed.appendChild(sale);
+    setTimeout(()=>{ salesFeed.removeChild(sale) }, 6000);
+}
+setInterval(addSale, 3000);
+
+// Счётчик дохода по продажам
+let totalSales = 0;
+setInterval(()=>{
+    totalSales += Math.floor(Math.random()*3 + 1);
+    incomeElem.textContent = (totalSales*2990).toLocaleString('ru-RU') + '₽';
+}, 4000);
+</script>
+
+</body>
+</html>
